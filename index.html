@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 24px;
+    animation: float 6s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+h1 {
+    color: #e60073;
+    margin-top: 40px;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery img {
+    max-width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.question {
+    margin-top: 40px;
+    font-size: 2em;
+    color: red;
+    font-weight: bold;
+    padding-bottom: 50px;
+}
+
+button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<div style="position:fixed; width:0; height:0; overflow:hidden;">
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/nSDgHBxUbVQ?autoplay=1&loop=1&playlist=nSDgHBxUbVQ"
+frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<h1>Our Special Memories ❤️</h1>
+
+<div class="gallery">
+    <img src="20251026_200113.jpg">
+    <img src="IMG_3299~2.jpg">
+    <img src="IMG-20251212-WA0042.jpg">
+</div>
+
+<div class="question">
+    WILL YOU BE MY VALENTINE? ❤️
+    <br>
+    <button onclick="alert('Yay! ❤️')">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+// Make No button run away
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+</script>
+
+</body>
+</html>
